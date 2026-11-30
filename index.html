@@ -104,7 +104,8 @@ tfoot td{font-weight:700;border-bottom:none;border-top:2px solid var(--ink)}
 .mnav .sp{margin-left:auto}
 .fx-hero{background:var(--fn);color:#12304d;border-radius:20px;padding:22px 24px}
 .fx-hl{font-size:.9rem;color:#3f5f80}
-.fx-big{font:700 clamp(2rem,6.5vw,3rem)/1.05 var(--fh);letter-spacing:-.03em;margin:6px 0 4px}
+.fx-big{font:700 clamp(1.55rem,7vw,3rem)/1.1 var(--fh);letter-spacing:-.03em;margin:6px 0 4px;overflow-wrap:anywhere}
+.fx-eur{overflow-wrap:anywhere}
 .fx-eur{font:600 1.15rem var(--fh);color:#3f5f80}
 .fx-hrow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}
 .fx-chip{border-radius:999px;padding:4px 12px;font-size:.88rem;font-weight:600;background:#fff;color:#3f5f80}
@@ -114,7 +115,7 @@ tfoot td{font-weight:700;border-bottom:none;border-top:2px solid var(--ink)}
 .fx-card .sub{margin:-6px 0 0;font-size:.86rem;color:var(--fm)}
 .fx .f>span{text-transform:none;letter-spacing:0;font-size:.82rem}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--fl)}.kv:last-child{border:none}
-.kv>span{color:var(--fm)}.kv b{text-align:right}.kv i{display:block;font-style:normal;font-weight:500;font-size:.82rem;color:var(--fm)}
+.kv>span{color:var(--fm);min-width:0}.kv b{text-align:right;white-space:nowrap}.kv b i{white-space:normal}.kv i{display:block;font-style:normal;font-weight:500;font-size:.82rem;color:var(--fm)}
 .btn.sm{padding:6px 12px;font-size:.88rem}
 .hint{margin:0}
 /* tabel solduri */
@@ -123,9 +124,11 @@ tfoot td{font-weight:700;border-bottom:none;border-top:2px solid var(--ink)}
 .bt th:first-child{text-align:left}
 .bt td{background:#fff;border:none;padding:8px;vertical-align:middle;text-align:right}
 .bt td:first-child{border-radius:12px 0 0 12px;text-align:left}.bt td:last-child{border-radius:0 12px 12px 0}
-.bt td.nm{width:30%}.bt .nm input{font-weight:600;background:transparent;border-color:transparent;padding:6px 8px}
-.bt .nm input:hover{border-color:var(--fl)}
-.bt .am input{text-align:right;font-weight:700;font-size:1.02rem;max-width:160px;margin-left:auto;display:block;background:var(--ct,var(--fs));border-color:var(--cb,var(--fl))}
+.bal{container-type:inline-size}
+.bt td.nm{min-width:150px}.bt .nm textarea{display:block;font:inherit;font-weight:600;color:var(--ink);width:100%;resize:none;overflow:hidden;line-height:1.3;background:transparent;border:1px solid transparent;border-radius:8px;padding:5px 8px;min-height:32px;overflow-wrap:anywhere}
+.bt .nm textarea:hover{border-color:var(--fl)}.bt .nm textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--accl);background:#fff}
+.bt .nm .cb{margin:2px 0 0 8px}
+.bt td.am{width:178px}.bt .am input{text-align:right;font-weight:700;font-size:1rem;width:100%;padding:8px 10px;display:block;background:var(--ct,var(--fs));border-color:var(--cb,var(--fl))}
 .bt .pv{color:var(--fm);white-space:nowrap;font-size:.9rem}
 .bt .df{white-space:nowrap;font-weight:600;font-size:.9rem}
 .bt .df.eq{color:var(--fm);font-weight:500}
@@ -138,14 +141,20 @@ tfoot td{font-weight:700;border-bottom:none;border-top:2px solid var(--ink)}
 .c-EUR{--ct:#dbeafe;--cb:#9cc3f0;--cx:#1e4f94}
 .c-GBP{--ct:#d9f4e1;--cb:#97d6ab;--cx:#17673a}
 .c-USD{--ct:#fff2bf;--cb:#ebd06a;--cx:#7a5a00}
-@media(max-width:760px){
+@container (max-width:780px){
  .bt thead{display:none}.bt,.bt tbody,.bt tfoot,.bt tr,.bt td{display:block}
- .bt tr{background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+ .bt tr{background:#fff;border-radius:12px;padding:8px 10px;margin-bottom:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:start}
+ .bt td.rv{text-align:right}
+ .bt td.pv{grid-column:1/-1}
+ .bt td.am{width:auto}
+ .bt tfoot tr{grid-template-columns:auto minmax(0,1fr)}
+ .bt tfoot td:empty{display:none}
+ .bt .pv,.bt .df,.bt .rv{white-space:normal;overflow-wrap:anywhere}
  .bt td{padding:2px 0;background:none;border-radius:0!important;text-align:left}
- .bt td.nm{grid-column:1;grid-row:1;width:auto}
+ .bt td.nm{grid-column:1/-1;grid-row:1;min-width:0;padding-right:36px}
  .bt td.am{grid-column:1/-1}.bt .am input{max-width:none}
  .bt td[data-l]:before{content:attr(data-l);display:block;font-size:.72rem;color:var(--fm);font-weight:600}
- .bt td.x{grid-column:2;grid-row:1;justify-self:end}
+ .bt td.x{grid-column:2;grid-row:1;justify-self:end;position:relative;z-index:1}
  .bt tfoot tr{background:#12304d}.bt tfoot td{background:none}
 }
 .addacc{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:8px}
@@ -157,7 +166,7 @@ tfoot td{font-weight:700;border-bottom:none;border-top:2px solid var(--ink)}
 .chg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .chg>div{background:#fff;border-radius:12px;padding:10px 12px;min-width:0}
 .chg small{display:block;font-size:.74rem;font-weight:600;color:var(--fm);text-transform:uppercase;letter-spacing:.04em}
-.chg b{display:block;font-size:1.15rem;overflow-wrap:anywhere}
+.chg b{display:block;font-size:1.15rem;overflow-wrap:anywhere;line-height:1.25}
 .chg i{display:block;font-style:normal;font-size:.84rem;color:var(--fm)}
 @media(max-width:700px){.chg{grid-template-columns:1fr}.rates{grid-template-columns:1fr}}
 .inrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
@@ -172,7 +181,8 @@ textarea.note{font:inherit;color:var(--ink);background:#fff;border:1px solid var
 .gsv{width:100%;height:auto;display:block;background:#fff;border-radius:12px}
 .fx-ax{font:500 11px var(--fb);fill:#4f6b86}
 .ht{width:100%;min-width:560px;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
-.ht th,.ht td{padding:8px 10px;border-bottom:1px solid var(--fl);text-align:right}
+.ht th,.ht td{padding:8px 10px;border-bottom:1px solid var(--fl);text-align:right;white-space:nowrap}
+.ht td.yr{white-space:normal}
 .ht th{background:#e3f0fd;color:var(--fm);text-transform:none;letter-spacing:0;font-size:.78rem}
 .ht th:first-child,.ht td:first-child{text-align:left}
 .ht tr.cur td{background:#f3f8fe;font-weight:700}
@@ -204,6 +214,8 @@ var REPORT='Report din luna anterioară';
 var nf=new Intl.NumberFormat('ro-RO',{minimumFractionDigits:2,maximumFractionDigits:2});
 var nf0=new Intl.NumberFormat('ro-RO',{maximumFractionDigits:0});
 var nf4=new Intl.NumberFormat('ro-RO',{minimumFractionDigits:4,maximumFractionDigits:4});
+var nfIn=new Intl.NumberFormat('ro-RO',{maximumFractionDigits:4});
+function fmtIn(v){return v==null||!isFinite(v)?'':nfIn.format(v).replace(/\./g,' ')}
 function uid(){return Math.random().toString(36).slice(2,9)}
 function fmt(v){return v==null||!isFinite(v)?'—':nf.format(v)}
 function fmtS(v){return v==null||!isFinite(v)?'—':(v>0.004?'+':'')+nf.format(v)}
@@ -351,16 +363,20 @@ function makeMonth(k){
 var focusKey=null;
 function later(){var a=document.activeElement;focusKey=a&&a.getAttribute&&a.getAttribute('data-k');setTimeout(function(){var a2=document.activeElement;if(a2&&a2.getAttribute&&a2.getAttribute('data-k'))focusKey=a2.getAttribute('data-k');renderFin()},0)}
 function inp(key,val,ph,onch,lbl){var i=document.createElement('input');i.type='text';i.inputMode='decimal';i.autocomplete='off';i.placeholder=ph||'';
- i.value=val==null?'':String(val).replace('.',',');i.setAttribute('data-k',key);if(lbl)i.setAttribute('aria-label',lbl);
+ i.value=fmtIn(val);i.addEventListener('input',function(){fitIn(i)});requestAnimationFrame(function(){fitIn(i)});i.setAttribute('data-k',key);if(lbl)i.setAttribute('aria-label',lbl);
  i.addEventListener('change',function(){onch(pn(i.value));sched();later()});
  i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();i.blur()}});return i}
+function fitIn(i){i.style.fontSize='';var f=parseFloat(getComputedStyle(i).fontSize),n=0;while(i.scrollWidth>i.clientWidth+1&&f>10&&n<12){f-=1;n++;i.style.fontSize=f+'px'}}
+function grow(e){e.style.height='auto';e.style.height=(e.scrollHeight+2)+'px'}
 function kv(l,v,s,c){var r=h('div','kv'),b=h('b',c,v);ap(r,h('span',null,l),b);if(s)ap(b,h('i',null,s));return r}
 function armBtn(btn,id,label,go){btn.addEventListener('click',function(){
  if(armed!==id){armed=id;btn.classList.add('armed');var t=btn.textContent;btn.textContent=label;setTimeout(function(){if(armed===id)armed=null;btn.classList.remove('armed');btn.textContent=t},3000);return}
  armed=null;go()})}
 
 function renderFin(){
- var box=$('v-fin');if(!box)return;box.textContent='';
+ var box=$('v-fin');if(!box)return;
+ var ae=document.activeElement,keep=null;if(!focusKey&&ae&&box.contains(ae)&&ae.getAttribute('data-k')){focusKey=ae.getAttribute('data-k');keep={v:ae.value,s:ae.selectionStart,e:ae.selectionEnd}}
+ box.textContent='';
  var ks=keys(),k=S.active,M=S.months[k],fx=h('div','fx'),nk=nowK();
  /* banere */
  if(S.migNote){var bn=h('div','banner go');ap(bn,h('span',null,'Am mutat datele din versiunea veche: fiecare lună are soldul final și banii intrați. Pentru luna cea mai recentă, împarte soldul pe conturi și valute (ex.: Cont curent RON, Economii EUR). De acum, fiecare lună nouă copiază singură soldurile.'));
@@ -390,15 +406,14 @@ function renderFin(){
  var bc=byCur(M);CURS.forEach(function(c){if(bc[c]!=null&&c!=='RON')ap(hr,h('span','fx-chip','Ai '+fmt(bc[c])+' '+c))});
  ap(hero,hr);ap(main,hero);
  /* solduri */
- var bal=h('section','fx-card');ap(bal,h('h2',null,'Solduri la sfârșitul lunii'),h('p','sub',st.P?'Sumele vin copiate din '+kLabel(st.pk)+'. Schimbi doar ce s-a modificat. Poți scrie și „1200+350”.':'Scrie cât ai în fiecare cont. Luna următoare le copiază automat.'));
+ var bal=h('section','fx-card bal');ap(bal,h('h2',null,'Solduri la sfârșitul lunii'),h('p','sub',st.P?'Sumele vin copiate din '+kLabel(st.pk)+'. Schimbi doar ce s-a modificat. Poți scrie și „1200+350”.':'Scrie cât ai în fiecare cont. Luna următoare le copiază automat.'));
  var A=accsOf(M);
  if(A.length){var tb=h('table','bt'),th=h('thead'),tr=h('tr');
-  ['Cont','Valută',st.P?'Luna trecută':'','Acum','Diferență','În lei',''].forEach(function(t){ap(tr,h('th',null,t))});ap(th,tr);ap(tb,th);
+  ['Cont',st.P?'Luna trecută':'','Acum','Diferență','În lei',''].forEach(function(t){ap(tr,h('th',null,t))});ap(th,tr);ap(tb,th);
   var tbd=h('tbody');
   A.forEach(function(a){var r=h('tr','c-'+a.c),v=M.b[a.id],pv=st.P&&Object.prototype.hasOwnProperty.call(st.P.b,a.id)?st.P.b[a.id]:null,rr=rate(M,a.c);
-   var tn=h('td','nm'),ni=document.createElement('input');ni.value=a.n;ni.maxLength=60;ni.setAttribute('aria-label','Numele contului');ni.setAttribute('data-k','n-'+a.id);
-   ni.addEventListener('change',function(){a.n=ni.value.trim()||a.n;sched();later()});ap(tn,ni);
-   var tc=h('td','cu');tc.setAttribute('data-l','Valută');ap(tc,h('span','cb',a.c));
+   var tn=h('td','nm'),ni=document.createElement('textarea');ni.rows=1;ni.value=a.n;ni.maxLength=60;ni.addEventListener('input',function(){grow(ni)});ni.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ni.blur()}});requestAnimationFrame(function(){grow(ni)});ni.setAttribute('aria-label','Numele contului');ni.setAttribute('data-k','n-'+a.id);
+   ni.addEventListener('change',function(){a.n=ni.value.replace(/\s+/g,' ').trim()||a.n;sched();later()});ap(tn,ni,h('span','cb',a.c));
    var tp=h('td','pv',st.P?(pv==null?'—':fmt(pv)):'');if(st.P)tp.setAttribute('data-l','Luna trecută');
    var ta=h('td','am');ap(ta,inp('b-'+a.id,v,'Sold în '+a.c,function(x){M.b[a.id]=x},'Sold '+a.n+' în '+a.c));
    var d=(v!=null&&st.P)?v-(pv||0):null,td=h('td','df '+(d==null?'':Math.abs(d)<0.005?'eq':cls(d)),d==null?'':Math.abs(d)<0.005?'la fel':fmtS(d));td.setAttribute('data-l','Diferență');
@@ -406,19 +421,19 @@ function renderFin(){
    if(a.c!=='RON'&&v!=null&&rr!=null)ap(tv,h('small',null,'1 '+a.c+' = '+nf4.format(rr)));
    var tx=h('td','x'),db=h('button','del','✕');db.setAttribute('aria-label','Scoate contul '+a.n+' din această lună');db.title='Scoate contul din această lună (rămâne în lunile vechi)';
    armBtn(db,'acc-'+a.id,'Scoți?',function(){delete M.b[a.id];var used=ks.some(function(x){return Object.prototype.hasOwnProperty.call(S.months[x].b,a.id)});if(!used)S.acc=S.acc.filter(function(o){return o!==a});sched();renderFin()});
-   ap(tx,db);ap(r,tn,tc,tp,ta,td,tv,tx);ap(tbd,r)});
+   ap(tx,db);ap(r,tn,tp,ta,td,tv,tx);ap(tbd,r)});
   ap(tb,tbd);
   var tf=h('tfoot'),fr=h('tr'),ft=h('td',null,'Total');ft.colSpan=1;
   var fe=h('td','rv',fmt(st.C)+' lei');ap(fe,h('small',null,'≈ '+fmt(st.E)+' EUR'));
-  ap(fr,ft,h('td'),h('td'),h('td'),h('td','df',st.dR==null?'':fmtS(st.dR)),fe,h('td'));ap(tf,fr);ap(tb,tf);ap(bal,tb)}
+  ap(fr,ft,h('td'),h('td'),h('td','df',st.dR==null?'':fmtS(st.dR)),fe,h('td'));ap(tf,fr);ap(tb,tf);ap(bal,tb)}
  else ap(bal,h('p','hint','Niciun cont în această lună. Adaugă unul mai jos.'));
  /* adaugă cont */
  var hid=S.acc.filter(function(a){return!Object.prototype.hasOwnProperty.call(M.b,a.id)});
- var aa=h('div','addacc'),an=document.createElement('input');an.placeholder='Cont nou (ex.: Revolut, Cash, Economii EUR)';an.maxLength=60;an.setAttribute('aria-label','Numele contului nou');
- var ac=document.createElement('select');ac.setAttribute('aria-label','Valuta contului nou');CUR.forEach(function(c){var o=h('option',null,c[1]);o.value=c[0];ap(ac,o)});
+ var aa=h('div','addacc'),an=document.createElement('input');an.placeholder='Cont nou (ex.: Revolut, Cash, Economii EUR)';an.maxLength=60;an.setAttribute('aria-label','Numele contului nou');an.setAttribute('data-k','newacc');an.value=draft.n;an.addEventListener('input',function(){draft.n=an.value});
+ var ac=document.createElement('select');ac.setAttribute('aria-label','Valuta contului nou');CUR.forEach(function(c){var o=h('option',null,c[1]);o.value=c[0];if(c[0]===draft.c)o.selected=true;ap(ac,o)});ac.addEventListener('change',function(){draft.c=ac.value});
  var ab=h('button','btn sm','+ Adaugă cont');
  ab.addEventListener('click',function(){var n=an.value.trim();if(!n){an.focus();return}var ex=S.acc.filter(function(a){return a.n.toLowerCase()===n.toLowerCase()&&a.c===ac.value})[0];
-  if(!ex){ex={id:uid(),n:n,c:ac.value};S.acc.push(ex)}M.b[ex.id]=null;focusKey='b-'+ex.id;sched();renderFin()});
+  if(!ex){ex={id:uid(),n:n,c:ac.value};S.acc.push(ex)}draft.n='';M.b[ex.id]=null;focusKey='b-'+ex.id;sched();renderFin()});
  an.addEventListener('keydown',function(e){if(e.key==='Enter')ab.click()});
  ap(aa,an,ac,ab);ap(bal,aa);
  if(hid.length){var hw=h('div','gctl');ap(hw,h('span','rsrc','Readaugă:'));hid.forEach(function(a){var b=h('button','chip c-'+a.c,'+ '+a.n+' ('+a.c+')');b.addEventListener('click',function(){var pv=st.P&&st.P.b[a.id]!=null?st.P.b[a.id]:null;M.b[a.id]=pv;sched();renderFin()});ap(hw,b)});ap(bal,hw)}
@@ -475,10 +490,10 @@ function renderFin(){
  armBtn(dm,'m-'+k,'Sigur? Apasă încă o dată',function(){delete S.months[k];var r=keys();if(!r.length){var b={};S.acc.forEach(function(a){b[a.id]=null});S.months[nk]={b:b,r:null,inc:null,n:''};r=[nk]}S.active=r[r.length-1];sched();renderFin()});
  ap(sc,dm);ap(side,sc);
  ap(grid,main,side);ap(fx,grid);ap(box,fx);
- if(focusKey){var fe2=box.querySelector('[data-k="'+focusKey+'"]');if(fe2){fe2.focus();if(fe2.select)fe2.select()}focusKey=null}
+ if(focusKey){var fe2=box.querySelector('[data-k="'+focusKey+'"]');if(fe2){fe2.focus();if(keep){fe2.value=keep.v;try{fe2.setSelectionRange(keep.s,keep.e)}catch(e){}}else if(fe2.select)fe2.select()}focusKey=null}
  maybeRefresh(k)}
 
-var gCur='RON';
+var gCur='RON',draft={n:'',c:'RON'};
 function historyCard(ks,k){
  var card=h('section','fx-card'),hd=h('div','gctl');ap(hd,h('h2',null,'Istoric lună de lună'));
  var cu=h('div','tabs');cu.style.marginLeft='auto';
@@ -486,10 +501,10 @@ function historyCard(ks,k){
  ap(hd,cu);ap(card,hd);
  var all=ks.map(stats),pts=all.map(function(s){return{k:s.k,v:gCur==='RON'?s.C:s.E,d:gCur==='RON'?s.dR:s.dE}}).filter(function(p){return p.v!=null}).slice(-24);
  if(pts.length){
-  var NS='http://www.w3.org/2000/svg',W=700,H=230,pl=64,pr=12,pt=14,pb=28,pw=W-pl-pr,ph=H-pt-pb;
+  var NS='http://www.w3.org/2000/svg',W=700,H=230,pl=0,pr=12,pt=14,pb=28,pw=W-pl-pr,ph=H-pt-pb;
   var vs=pts.map(function(p){return p.v}),mn=Math.min.apply(null,vs.concat([0])),mx=Math.max.apply(null,vs.concat([0]));if(mx===mn)mx=mn+1;
   var step=Math.pow(10,Math.floor(Math.log10((mx-mn)/4))),nz=[1,2,2.5,5,10],stp=step;for(var i=0;i<nz.length;i++){stp=nz[i]*step;if((mx-mn)/stp<=5)break}
-  var lo=Math.floor(mn/stp)*stp,hi=Math.ceil(mx/stp)*stp;function Y(v){return pt+ph-(v-lo)/(hi-lo)*ph}
+  var lo=Math.floor(mn/stp)*stp,hi=Math.ceil(mx/stp)*stp;pl=Math.max(44,16+7*Math.max(nf0.format(lo).length,nf0.format(hi).length));pw=W-pl-pr;function Y(v){return pt+ph-(v-lo)/(hi-lo)*ph}
   var svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('class','gsv');svg.setAttribute('role','img');svg.setAttribute('aria-label','Totalul la sfârșitul fiecărei luni, în '+(gCur==='RON'?'lei':'EUR'));
   function el(n,a){var e=document.createElementNS(NS,n);for(var q in a)e.setAttribute(q,a[q]);svg.appendChild(e);return e}
   for(var v=lo;v<=hi+stp/2;v+=stp){el('line',{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),stroke:'#cfe1f3','stroke-width':Math.abs(v)<1e-9?1.5:1});var t=el('text',{x:pl-8,y:Y(v)+4,'text-anchor':'end','class':'fx-ax'});t.textContent=nf0.format(v)}
